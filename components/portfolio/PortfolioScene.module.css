@@ -1,8 +1,9 @@
-/* Scene opener: 1916:821 at every width (5:2 on phones); sinks under the torn page edge on scroll. */
+/* Scene opener: one still picture per theme, 1916:766 at every width (5:2 on phones).
+   The scene sinks under the torn page edge as you scroll (like Home). */
 .scene {
   position: relative;
   width: 100%;
-  aspect-ratio: 1916 / 821;
+  aspect-ratio: 1916 / 766;
 }
 
 @media (max-width: 639px) {
@@ -15,16 +16,14 @@
   overflow: hidden;
 }
 
-/* the extra top height hides the art's own torn top strip under the header */
 .stage img {
   position: absolute;
-  top: -66px;
-  left: 0;
+  inset: 0;
   width: 100%;
-  height: calc(100% + 66px);
+  height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: 55% 100%;
+  object-position: 60% 50%;
   user-select: none;
 }
 
