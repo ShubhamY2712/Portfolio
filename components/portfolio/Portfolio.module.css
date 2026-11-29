@@ -544,7 +544,7 @@
   line-height: 0;
 }
 
-.name img { width: auto; height: 27px; max-width: min(100%, 300px); object-fit: contain; object-position: left center; }
+.name img { width: auto; height: 34px; max-width: min(100%, 300px); object-fit: contain; object-position: left center; }
 
 /* a small paper sparkle on the logo's top-right corner */
 .name::after {
@@ -704,7 +704,7 @@
 @container pcard (max-height: 420px) {
   .poster { margin-top: 8px; }
   .pills li { padding: 2px 3px; font-size: 10px; letter-spacing: .02em; }
-  .name img { height: 24px; }
+  .name img { height: 28px; }
   .actionSet { grid-template-columns: repeat(4, 1fr); gap: 4px; }
   .act:not(.primary) { grid-template-columns: 1fr; justify-items: center; padding: 10px 4px; }
   .act:not(.primary) .actIcon { width: 22px; height: 22px; }
@@ -729,7 +729,7 @@
 /* large card (≥1800 wide screens) */
 @container pcard (min-height: 600px) {
   .kicker { font-size: 14px; }
-  .name img { height: 44px; }
+  .name img { height: 50px; }
   .tagline { font-size: 21px; }
   .pills li { padding: 3px 10px; font-size: 12.5px; }
   .desc { font-size: 16px; line-height: 1.3; }
