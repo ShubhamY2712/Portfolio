@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import type { Action, Product } from "@/lib/projects";
 import { PAGE } from "@/lib/projects";
@@ -21,21 +24,27 @@ function Arrow({ external }: { external: boolean }) {
   );
 }
 
-/** One action: a link when it has a target, otherwise a quiet disabled tile (never a dead link). */
+/** Not ready yet: looks like the others; a tap swaps the label for the note for a moment (never a dead link). */
+function Soon({ cls, label, icon, note }: { cls: string; label: string; icon: Icon; note: string }) {
+  const [shown, setShown] = useState<boolean>(false);
+  function tap(): void {
+    setShown(true);
+    window.setTimeout(() => setShown(false), 1800);
+  }
+  return (
+    <button type="button" className={cls + " " + styles.actSoon} onClick={tap} title={note} aria-label={`${label} (${note.toLowerCase()})`}>
+      <Glyph icon={icon} />
+      <span className={styles.actLabel} aria-live="polite">{shown ? note : label}</span>
+      <Arrow external={false} />
+    </button>
+  );
+}
+
+/** One action: a link when it has a target, otherwise a "coming soon" tile. */
 function Act({ action, label, icon, kind }: { action: Action; label: string; icon: Icon; kind: "primary" | "warm" | "plain" }) {
   const cls: string = styles.act + " " + styles[kind];
   if (!action.href) {
-    const note: string = action.note ?? "Coming soon";
-    return (
-      <span className={cls + " " + styles.actOff} aria-disabled="true" title={note}>
-        <Glyph icon={icon} />
-        <span className={styles.actLabel}>
-          {label}
-          <span className="sr-only"> ({note.toLowerCase()})</span>
-        </span>
-        <Arrow external={false} />
-      </span>
-    );
+    return <Soon cls={cls} label={label} icon={icon} note={action.note ?? "Coming soon"} />;
   }
   return (
     <a className={cls} href={action.href} target="_blank" rel="noopener noreferrer">

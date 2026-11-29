@@ -19,9 +19,10 @@
   --my: 0;
 }
 
+/* extra top bleed hides the art's own torn top strip under the header */
 .layer {
   position: absolute;
-  inset: -23px;
+  inset: -66px -23px -23px;
   pointer-events: none;
   translate: calc(var(--mx) * var(--par) * var(--rng) * -1) calc(var(--my) * var(--par) * var(--rng) * -1);
   transition: translate .5s cubic-bezier(.22, 1, .36, 1);
