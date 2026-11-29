@@ -3,7 +3,7 @@ import type { Action, Product } from "@/lib/projects";
 import { PAGE } from "@/lib/projects";
 import styles from "./Portfolio.module.css";
 
-type Icon = "watch" | "pitch" | "spin" | "code" | "story" | "localhost";
+type Icon = "watch" | "pitch" | "live" | "code" | "story";
 
 function Glyph({ icon }: { icon: Icon }) {
   return (
@@ -64,7 +64,7 @@ export default function Actions({ product }: { product: Product }) {
       <Divider />
       <Act action={a.demo} label={b.demo} icon="watch" kind="primary" />
       <Act action={a.pitch} label={b.pitch} icon="pitch" kind="warm" />
-      <Act action={a.live} label={invai ? a.live.label : b.live} icon={invai ? "localhost" : "spin"} kind="plain" />
+      <Act action={a.live} label={invai ? a.live.label : b.live} icon="live" kind="plain" />
       <Act action={a.code} label={b.code} icon="code" kind="plain" />
       <Link className={styles.act + " " + styles.plain} href={`/work/${product.slug}`}>
         <Glyph icon="story" />

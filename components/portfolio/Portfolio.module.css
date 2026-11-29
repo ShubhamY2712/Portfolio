@@ -538,7 +538,7 @@
   min-height: 22px;
   margin: 0;
   color: var(--pf-meta);
-  font: 600 11.5px/1.5 var(--mono);
+  font: 600 11.5px/1.6 var(--mono);
   letter-spacing: .03em;
   text-transform: uppercase;
 }
@@ -686,9 +686,10 @@
 .actLabel {
   min-width: 0;
   font: 700 13px/1.15 var(--f-display);
+  letter-spacing: -.015em;
 }
 
-.primary .actLabel { font-size: 15px; }
+.primary .actLabel { font-size: 15px; letter-spacing: 0; }
 
 .actArrow {
   width: 16px;

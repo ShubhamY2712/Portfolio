@@ -1,21 +1,33 @@
-/* Reference: 2.33:1 at every width (817px tall at 1905, 150px at 375). */
+/* Scene opener: 1916:821 at every width (5:2 on phones). Three layers drift with the pointer
+   and by depth on scroll; the whole scene sinks under the torn page edge. */
 .scene {
   position: relative;
   width: 100%;
-  aspect-ratio: 1914 / 822;
+  aspect-ratio: 1916 / 821;
 }
 
 @media (max-width: 639px) {
   .scene { aspect-ratio: 5 / 2; }
 }
 
+/* clips the layers' bleed */
 .stage {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  --mx: 0;
+  --my: 0;
 }
 
-.stage img {
+.layer {
+  position: absolute;
+  inset: -23px;
+  pointer-events: none;
+  translate: calc(var(--mx) * var(--par) * var(--rng) * -1) calc(var(--my) * var(--par) * var(--rng) * -1);
+  transition: translate .5s cubic-bezier(.22, 1, .36, 1);
+}
+
+.layer img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -33,10 +45,20 @@
       animation-timeline: scroll(root);
       animation-range: 0px 100vh;
     }
+
+    .layer {
+      animation: depth linear both;
+      animation-timeline: view();
+    }
   }
 }
 
 @keyframes sink {
   from { translate: 0 0; }
   to { translate: 0 50vh; }
+}
+
+@keyframes depth {
+  from { transform: translateY(calc(var(--par) * -12px)); }
+  to { transform: translateY(calc(var(--par) * 12px)); }
 }
