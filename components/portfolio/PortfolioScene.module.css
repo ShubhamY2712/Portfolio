@@ -1,5 +1,4 @@
-/* Scene opener: 1916:821 at every width (5:2 on phones). Three layers drift with the pointer
-   and by depth on scroll; the whole scene sinks under the torn page edge. */
+/* Scene opener: 1916:821 at every width (5:2 on phones); sinks under the torn page edge on scroll. */
 .scene {
   position: relative;
   width: 100%;
@@ -10,32 +9,22 @@
   .scene { aspect-ratio: 5 / 2; }
 }
 
-/* clips the layers' bleed */
 .stage {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  --mx: 0;
-  --my: 0;
 }
 
-/* extra top bleed hides the art's own torn top strip under the header */
-.layer {
+/* the extra top height hides the art's own torn top strip under the header */
+.stage img {
   position: absolute;
-  inset: -66px -23px -23px;
-  pointer-events: none;
-  translate: calc(var(--mx) * var(--par) * var(--rng) * -1) calc(var(--my) * var(--par) * var(--rng) * -1);
-  transition: translate .5s cubic-bezier(.22, 1, .36, 1);
-}
-
-.layer img {
-  position: absolute;
-  inset: 0;
+  top: -66px;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: calc(100% + 66px);
   max-width: none;
   object-fit: cover;
-  object-position: 55% 50%;
+  object-position: 55% 100%;
   user-select: none;
 }
 
@@ -46,20 +35,10 @@
       animation-timeline: scroll(root);
       animation-range: 0px 100vh;
     }
-
-    .layer {
-      animation: depth linear both;
-      animation-timeline: view();
-    }
   }
 }
 
 @keyframes sink {
   from { translate: 0 0; }
   to { translate: 0 50vh; }
-}
-
-@keyframes depth {
-  from { transform: translateY(calc(var(--par) * -12px)); }
-  to { transform: translateY(calc(var(--par) * 12px)); }
 }
