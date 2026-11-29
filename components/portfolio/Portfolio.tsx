@@ -19,13 +19,13 @@ function syncUrl(product: ProductSlug | null, filter: FilterKey): void {
   window.history.replaceState(null, "", s ? `?${s}` : window.location.pathname);
 }
 
-/** Status pills: code, status, and a note while there's no video yet. */
+/** Tags: code, status, domain. */
 function Pills({ p }: { p: Product }) {
   return (
     <ul className={styles.pills}>
       <li className={styles.pillCode}>{p.id}</li>
       <li className={styles.pillOk}>{p.status}</li>
-      <li className={styles.pillNote}>Video soon</li>
+      <li className={styles.pillNote}>{p.domain}</li>
     </ul>
   );
 }
@@ -54,7 +54,7 @@ function Info({ p, index }: { p: Product; index: number }) {
       <Pills p={p} />
       <p className={styles.desc}>{p.pitch}</p>
       <p className={styles.meta}>
-        {p.id} · {p.status} · Video soon
+        {p.id} · {p.status} · {p.domain}
       </p>
       <Actions product={p} />
     </div>
@@ -287,7 +287,7 @@ export default function Portfolio({ initialProduct, initialFilter }: { initialPr
               <p className={styles.tagline}>{product.tagline}</p>
               <p className={styles.desc}>{product.pitch}</p>
               <p className={styles.meta}>
-                {product.id} · {product.status} · Video soon
+                {product.id} · {product.status} · {product.domain}
               </p>
               <Actions product={product} />
             </div>

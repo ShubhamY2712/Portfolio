@@ -21,6 +21,7 @@ export type Product = {
   tagline: string;
   tags: string[];
   pitch: string;
+  domain: string;
   status: string;
   filters: FilterKey[];
   thumb: string;
@@ -82,7 +83,8 @@ export const PRODUCTS: Product[] = [
     logo: { src: "/art/portfolio/logo-invai.webp", w: 811, h: 240 },
     tagline: "The stockroom that thinks one step ahead.",
     tags: ["AI", "SaaS", "Supply chain"],
-    pitch: "AI-powered, multi-tenant SaaS for supply chain intelligence, from single-store retailers to franchises.",
+    pitch: "AI-powered SaaS for supply chain intelligence, from single-store retailers to franchises.",
+    domain: "Supply chain",
     status: "In progress",
     filters: ["all", "in-progress"],
     thumb: "/art/home/work-invai.webp",
@@ -138,7 +140,8 @@ export const PRODUCTS: Product[] = [
     logo: { src: "/art/portfolio/logo-creditsaathi.webp", w: 1179, h: 240 },
     tagline: "AI that reads trust where banks see blanks.",
     tags: ["AI", "ML", "FinTech"],
-    pitch: "Alternative credit scoring for gig workers and MSMEs, with an open fairness audit built in.",
+    pitch: "Alternative credit scoring for gig workers and MSMEs, with a fairness audit built in.",
+    domain: "FinTech",
     status: "Prototype",
     filters: ["all", "live", "prototype"],
     thumb: "/art/home/work-creditsaathi.webp",
@@ -193,7 +196,8 @@ export const PRODUCTS: Product[] = [
     logo: { src: "/art/portfolio/logo-groundtruth.webp", w: 1143, h: 240 },
     tagline: "Your first India GCC, planned with receipts.",
     tags: ["AI", "Data", "Strategy"],
-    pitch: "Helps companies pick where to open their first India GCC, with every number linked to its source.",
+    pitch: "Helps companies pick their first India GCC city, with every number linked to its source.",
+    domain: "GCC strategy",
     status: "Live prototype",
     filters: ["all", "live", "prototype"],
     thumb: "/art/home/work-groundtruth.webp",
