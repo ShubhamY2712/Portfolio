@@ -6,49 +6,81 @@ import styles from "./Portfolio.module.css";
 type Icon = "watch" | "pitch" | "spin" | "code" | "story" | "localhost";
 
 function Glyph({ icon }: { icon: Icon }) {
-  return <img className={styles.actIcon} src={`/art/portfolio/icon-${icon}.webp`} alt="" width={112} height={112} />;
+  return (
+    <span className={styles.actIcon} aria-hidden="true">
+      <img src={`/art/portfolio/icon-${icon}.webp`} alt="" width={112} height={112} />
+    </span>
+  );
 }
 
-/** One action: a link when it has a target, otherwise a quiet "coming soon" tile (never a dead link). */
-function Act({ action, label, icon, primary = false }: { action: Action; label: string; icon: Icon; primary?: boolean }) {
-  const cls: string = primary ? styles.actPrimary : styles.act;
+function Arrow({ external }: { external: boolean }) {
+  return (
+    <svg className={styles.actArrow} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      {external ? <path d="M7 17L17 7M9 7h8v8" /> : <path d="M5 12h14M13 6l6 6-6 6" />}
+    </svg>
+  );
+}
+
+/** One action: a link when it has a target, otherwise a quiet disabled tile (never a dead link). */
+function Act({ action, label, icon, kind }: { action: Action; label: string; icon: Icon; kind: "primary" | "warm" | "plain" }) {
+  const cls: string = styles.act + " " + styles[kind];
   if (!action.href) {
+    const note: string = action.note ?? "Coming soon";
     return (
-      <span className={cls + " " + styles.actOff} aria-disabled="true">
+      <span className={cls + " " + styles.actOff} aria-disabled="true" title={note}>
         <Glyph icon={icon} />
-        <span className={styles.actText}>
+        <span className={styles.actLabel}>
           {label}
-          <small>{action.note ?? "Coming soon"}</small>
+          <span className="sr-only"> ({note.toLowerCase()})</span>
         </span>
+        <Arrow external={false} />
       </span>
     );
   }
   return (
     <a className={cls} href={action.href} target="_blank" rel="noopener noreferrer">
       <Glyph icon={icon} />
-      <span className={styles.actText}>{action.label || label}</span>
-      <span className={styles.ext} aria-hidden="true">↗</span>
+      <span className={styles.actLabel}>{label}</span>
+      <Arrow external />
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );
 }
 
+function Divider() {
+  return (
+    <span className={styles.divider} aria-hidden="true">
+      <svg viewBox="0 0 12 12"><path d="M6 0l1.3 4.7L12 6l-4.7 1.3L6 12l-1.3-4.7L0 6l4.7-1.3z" /></svg>
+    </span>
+  );
+}
+
 export default function Actions({ product }: { product: Product }) {
   const a = product.actions;
-  const liveIcon: Icon = product.slug === "invai" ? "localhost" : "spin";
+  const b = PAGE.buttons;
+  const invai: boolean = product.slug === "invai";
   return (
-    <div className={styles.actions}>
-      <Act action={a.demo} label="Watch it work" icon="watch" primary />
-      <div className={styles.actGrid}>
-        <Act action={a.pitch} label="Hear the pitch" icon="pitch" />
-        <Act action={a.live} label={a.live.label} icon={liveIcon} />
-        <Act action={a.code} label="Peek at the code" icon="code" />
-        <Link className={styles.act} href={`/work/${product.slug}`}>
-          <Glyph icon="story" />
-          <span className={styles.actText}>{PAGE.caseLink}</span>
-          <span className={styles.ext} aria-hidden="true">→</span>
-        </Link>
-      </div>
+    <div className={styles.actionSet}>
+      <Divider />
+      <Act action={a.demo} label={b.demo} icon="watch" kind="primary" />
+      <Act action={a.pitch} label={b.pitch} icon="pitch" kind="warm" />
+      <Act action={a.live} label={invai ? a.live.label : b.live} icon={invai ? "localhost" : "spin"} kind="plain" />
+      <Act action={a.code} label={b.code} icon="code" kind="plain" />
+      <Link className={styles.act + " " + styles.plain} href={`/work/${product.slug}`}>
+        <Glyph icon="story" />
+        <span className={styles.actLabel}>{b.study}</span>
+        <Arrow external={false} />
+      </Link>
+      <Divider />
+      {a.code.href && (
+        <a className={styles.star} href={a.code.href} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" />
+          </svg>
+          <span>{PAGE.star}</span>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      )}
     </div>
   );
 }

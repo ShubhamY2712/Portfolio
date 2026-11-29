@@ -87,6 +87,15 @@
   --q6-bg: #ABC4C8; --q6-ink: #2C626A;
   --scrim: rgb(13 23 53 / .46);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  /* Portfolio showcase v2: paper selector, feature backing, stage extras (measured 29 Nov 2026) */
+  --sel-panel: #EFE6D3; --sel-tile: #F8F2E4; --sel-tile-on: #FBF7EC; --sel-edge: rgb(88 62 34 / .2);
+  --sel-accent: #A5432A; --sel-ink: #1C2142; --sel-soft: #5B607A; --sel-name: #3D425E; --sel-shadow: rgb(72 48 24 / .22);
+  --sel-under: #EFC0A1; --sel-under-hot: #C8553A; --fold-a: #F0A05C; --fold-b: #C8432A; --fold-c: #8E2A16;
+  --ft-back: #A7AFBC; --ft-sheet: #F2EADD; --ft-line: rgb(13 23 53 / .15);
+  --st-label: #FAF3E5; --st-label-ink: #142139; --st-screen: #2E3854; --st-screen-ring: #8F3222;
+  --st-chip: rgb(249 243 230 / .9); --st-chip-ink: #142139; --st-drop: rgb(72 34 22 / .32);
+  --pf-info-back: #ECE2CF; --pf-tagline: #A8381F; --pf-frame: #F1E6D0; --pf-act-warm: #EED0B9;
+  --pf-act-line: rgb(199 67 41 / .7); --pf-shadow: rgb(110 50 20 / .28); --pf-star: #8A6410;
   /* Portfolio + case studies (measured on the reference, 27 Nov 2026) */
   --pf-thumb: #F8F2E4; --pf-thumb-ink: #3D425E;
   --pf-info: #F8F0E0; --pf-info-ink: #1C2A45; --pf-info-line: #C8432A;
@@ -187,6 +196,14 @@
     --q5-bg: #414021; --q5-ink: #E8946F;
     --q6-bg: #2F5472; --q6-ink: #75B8BF;
     --scrim: rgb(2 6 18 / .6);
+    --sel-panel: #262D3E; --sel-tile: #313950; --sel-tile-on: #38405A; --sel-edge: rgb(0 0 0 / .35);
+    --sel-accent: #F4A07E; --sel-ink: #F4EAD8; --sel-soft: #A9AFC4; --sel-name: #CDC7BE; --sel-shadow: rgb(0 0 0 / .4);
+    --sel-under: #A5584B; --sel-under-hot: #E0674A; --fold-a: #F4A07E; --fold-b: #D9532F; --fold-c: #8A2814;
+    --ft-back: #435575; --ft-sheet: #111E3B; --ft-line: rgb(0 0 0 / .3);
+    --st-label: #182334; --st-label-ink: #F6EEDC; --st-screen: #C7CDD9; --st-screen-ring: #7C271C;
+    --st-chip: rgb(24 35 52 / .9); --st-chip-ink: #F4EEDF; --st-drop: rgb(0 2 8 / .6);
+    --pf-info-back: #1A243A; --pf-tagline: #EE8A63; --pf-frame: #273049; --pf-act-warm: #403849;
+    --pf-act-line: rgb(232 147 111 / .45); --pf-shadow: rgb(4 8 20 / .55); --pf-star: #E6B34A;
     --pf-thumb: #313950; --pf-thumb-ink: #CDC7BE;
     --pf-info: #1D2538; --pf-info-ink: #F4E9D3; --pf-info-line: #D9532F;
     --pf-stage: #BF4F34; --pf-stage-ring: #182334; --pf-stage-edge: rgb(0 0 0 / .4);
@@ -283,6 +300,14 @@
   --q5-bg: #414021; --q5-ink: #E8946F;
   --q6-bg: #2F5472; --q6-ink: #75B8BF;
   --scrim: rgb(2 6 18 / .6);
+  --sel-panel: #262D3E; --sel-tile: #313950; --sel-tile-on: #38405A; --sel-edge: rgb(0 0 0 / .35);
+  --sel-accent: #F4A07E; --sel-ink: #F4EAD8; --sel-soft: #A9AFC4; --sel-name: #CDC7BE; --sel-shadow: rgb(0 0 0 / .4);
+  --sel-under: #A5584B; --sel-under-hot: #E0674A; --fold-a: #F4A07E; --fold-b: #D9532F; --fold-c: #8A2814;
+  --ft-back: #435575; --ft-sheet: #111E3B; --ft-line: rgb(0 0 0 / .3);
+  --st-label: #182334; --st-label-ink: #F6EEDC; --st-screen: #C7CDD9; --st-screen-ring: #7C271C;
+  --st-chip: rgb(24 35 52 / .9); --st-chip-ink: #F4EEDF; --st-drop: rgb(0 2 8 / .6);
+  --pf-info-back: #1A243A; --pf-tagline: #EE8A63; --pf-frame: #273049; --pf-act-warm: #403849;
+  --pf-act-line: rgb(232 147 111 / .45); --pf-shadow: rgb(4 8 20 / .55); --pf-star: #E6B34A;
   --pf-thumb: #313950; --pf-thumb-ink: #CDC7BE;
   --pf-info: #1D2538; --pf-info-ink: #F4E9D3; --pf-info-line: #D9532F;
   --pf-stage: #BF4F34; --pf-stage-ring: #182334; --pf-stage-edge: rgb(0 0 0 / .4);

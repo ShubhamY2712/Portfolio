@@ -4,6 +4,7 @@ import { EVIDENCE_LABEL, PAGE, nextProduct } from "@/lib/projects";
 import ScrollReveal from "@/components/home/ScrollReveal";
 import EvidenceDrawer from "./EvidenceDrawer";
 import SectionNav from "./SectionNav";
+import { Logo } from "@/components/portfolio/Fold";
 import styles from "./CaseStudy.module.css";
 
 const GLYPH: Record<Evidence, string> = { measured: "●", code: "◇", sourced: "◆", live: "◉" };
@@ -65,7 +66,7 @@ export default function CaseStudyPage({ product }: { product: Product }) {
             {product.id} · {product.status}
           </p>
           <h1 className={styles.h1}>
-            <img src={product.logo.src} alt={product.name} width={product.logo.w} height={product.logo.h} />
+            <Logo src={product.logo.src} alt={product.name} w={product.logo.w} h={product.logo.h} />
           </h1>
           <p className={styles.tagline}>{product.tagline}</p>
           <p className={styles.lede}>{s.lede}</p>
@@ -179,7 +180,7 @@ export default function CaseStudyPage({ product }: { product: Product }) {
         <Link className={styles.nextCard} href={`/work/${next.slug}`}>
           <span className={styles.nextEyebrow}>Next project</span>
           <span className={styles.nextLogo}>
-            <img src={next.logo.src} alt={next.name} width={next.logo.w} height={next.logo.h} />
+            <Logo src={next.logo.src} alt={next.name} w={next.logo.w} h={next.logo.h} />
             <span aria-hidden="true">→</span>
           </span>
           <span className={styles.nextLine}>{next.tagline}</span>

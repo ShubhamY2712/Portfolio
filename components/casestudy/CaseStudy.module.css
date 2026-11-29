@@ -619,20 +619,4 @@ a.ctaGhost:hover { translate: 0 -2px; }
   .nextCard { width: calc(100% - 40px); margin: 0 auto; }
 }
 
-:global(:root[data-theme="dark"]) .h1 img,
-:global(:root[data-theme="dark"]) .nextLogo img {
-  padding: 6px 14px;
-  border-radius: 10px;
-  background: #F4EADB;
-  box-shadow: 0 2px 0 rgb(0 0 0 / .35);
-}
 
-@media (prefers-color-scheme: dark) {
-  :global(:root:not([data-theme="light"])) .h1 img,
-  :global(:root:not([data-theme="light"])) .nextLogo img {
-    padding: 6px 14px;
-    border-radius: 10px;
-    background: #F4EADB;
-    box-shadow: 0 2px 0 rgb(0 0 0 / .35);
-  }
-}
