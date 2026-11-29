@@ -106,7 +106,7 @@
   display: grid;
   grid-template-columns: clamp(168px, calc(4.8vw + 120px), 188px) minmax(0, 1fr);
   column-gap: 22px;
-  margin: 18px 20px 0;
+  margin: 34px 20px 0;
 }
 
 @media (min-width: 1800px) {
@@ -462,7 +462,7 @@
   object-fit: cover;
 }
 
-/* a navy wash at the top so the title reads, plus a faint paper dot screen */
+/* a faint navy wash at the top and a paper dot screen */
 .cover::before,
 .cover::after {
   content: "";
@@ -473,62 +473,6 @@
 
 .cover::before { z-index: 2; background: linear-gradient(rgb(13 23 53 / .34), transparent 34%); }
 .cover::after { z-index: 3; background: radial-gradient(rgb(13 23 53 / .09) .6px, transparent .9px) 0 0 / 4px 4px; }
-
-.coverTitle {
-  position: absolute;
-  top: 7%;
-  left: 12%;
-  right: 12%;
-  z-index: 4;
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  color: #FBF7EF;
-  text-align: center;
-}
-
-.coverName {
-  font: 800 7.6cqw/1 var(--f-display);
-  letter-spacing: -.01em;
-  text-shadow: 3px 3px 0 #C9744C, 5px 5px 0 rgb(13 23 53 / .7);
-}
-
-.coverSub {
-  position: relative;
-  padding: 0 4px 6px;
-  font: 600 max(18px, 2.9cqw)/1.1 var(--f-hand);
-  text-shadow: 1px 1px 0 rgb(13 23 53 / .7);
-}
-
-.coverSub::after {
-  content: "";
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 0;
-  z-index: -1;
-  height: 4px;
-  border-radius: 3px 1px 4px 2px;
-  background: #B64927;
-}
-
-.ppTitle {
-  position: absolute;
-  top: 30px;
-  left: 14px;
-  z-index: 6;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 6px 12px 7px;
-  border-radius: 6px;
-  background: var(--st-chip);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 3px 8px -4px var(--st-drop);
-}
-
-.ppTitle img { width: auto; height: 22px; max-width: 142px; object-fit: contain; object-position: left center; }
-
-.ppText { color: var(--st-chip-ink); font: 600 12.5px/1.25 var(--f-body); }
 
 .watch {
   position: absolute;
@@ -556,10 +500,6 @@
 
 .play svg { width: 86%; height: 86%; margin: 7%; }
 
-@container screen (max-width: 560px) {
-  .ppTitle { display: none; }
-}
-
 /* ----- info card ----- */
 .info {
   position: relative;
@@ -568,6 +508,7 @@
   min-width: 0;
   min-height: 0;
   padding: 4px 14px 14px;
+  border: .8px solid var(--pf-info-line);
   border-radius: 20px;
   background: var(--grain), var(--pf-info);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 1px 0 rgb(200 67 42 / .45), 0 12px 18px -12px var(--pf-shadow);
@@ -840,7 +781,6 @@
   .stageLabel::before { clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 7px 100%); border-radius: 4px; }
 
   .play { width: 56px; }
-  .ppTitle { display: none; }
   .watch { font-size: 11px; padding: 3px 9px 4px; }
 
   .info {
