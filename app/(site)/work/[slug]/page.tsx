@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CaseStudyPage from "@/components/casestudy/CaseStudyPage";
+import StudyPage from "@/components/study/StudyPage";
 import type { Product } from "@/lib/projects";
 import { PRODUCTS, productBySlug } from "@/lib/projects";
 
@@ -19,5 +20,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 export default function Page({ params }: { params: { slug: string } }) {
   const p: Product | undefined = productBySlug(params.slug);
   if (!p) notFound();
+  // InvAI uses the new panel template; the other two keep the earlier page until theirs is built.
+  if (p.slug === "invai") return <StudyPage product={p} />;
   return <CaseStudyPage product={p} />;
 }
